@@ -106,3 +106,28 @@ myGraph.printGraph();
 
 // number of nodes = 5
 // edges - [[0,1],[2,3],[0,4]]
+
+function buildAdjacencyList(edges) {
+  let adjList = {};
+
+  for (let edge of edges) {
+    let v1 = edge[0];
+    let v2 = edge[1];
+
+    console.log(adjList);
+    if (v1 in adjList) {
+      // console.log(adjList);
+      adjList[v1].push(v2);
+      // adjList.set(v1, v2);
+    } else {
+      adjList[v1] = [v2];
+    }
+  }
+  console.log(adjList);
+}
+
+buildAdjacencyList([
+  [0, 1],
+  [2, 3],
+  [0, 4],
+]);
